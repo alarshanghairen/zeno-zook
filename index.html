@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>欢迎 | 温馨启航</title>
+    <!-- 使用简洁但现代的字体与样式，无需外部依赖，纯静态展示 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f8f9ff 0%, #eef2fa 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', system-ui, -apple-system, BlinkMacSystemFont, 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        /* 装饰性抽象波浪/光晕背景 */
+        body::before {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle at 20% 40%, rgba(120, 150, 255, 0.12), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            bottom: -10%;
+            right: -5%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(ellipse at 80% 90%, rgba(220, 180, 255, 0.1), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 主卡片容器 */
+        .welcome-card {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 2rem 2rem 2.5rem;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            text-align: center;
+        }
+
+        .welcome-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 50px -14px rgba(0, 0, 0, 0.25);
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        /* 装饰点缀 */
+        .greeting-icon {
+            font-size: 4.2rem;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.05));
+            animation: subtleFloat 3s infinite ease-in-out;
+        }
+
+        @keyframes subtleFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e2b5c, #2b4f8c, #5072b0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #4a5b6e;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            display: inline-block;
+            padding-bottom: 0.4rem;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #2c3e4e;
+            background: #f0f4fe80;
+            padding: 1rem 1.2rem;
+            border-radius: 2rem;
+            margin: 1.5rem 0;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            box-shadow: inset 0 1px 2px #ffffff80, 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .highlight {
+            font-weight: 600;
+            color: #2c5282;
+            background: linear-gradient(120deg, #e9f0ff, transparent);
+            padding: 0 0.2rem;
+            border-radius: 0.5rem;
+        }
+
+        /* 动态按钮区域 */
+        .action-area {
+            margin: 2rem 0 1.2rem;
+        }
+
+        .greet-btn {
+            background: linear-gradient(105deg, #2b4f8c, #1e3a6b);
+            border: none;
+            padding: 0.85rem 2.2rem;
+            border-radius: 3rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(0, 20, 50, 0.2);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(2px);
+        }
+
+        .greet-btn:hover {
+            background: linear-gradient(105deg, #1e3f6e, #132c50);
+            transform: scale(1.02);
+            box-shadow: 0 12px 22px rgba(0, 0, 0, 0.2);
+        }
+
+        .greet-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* 动态反馈消息 */
+        .feedback {
+            margin-top: 1rem;
+            min-height: 3rem;
+            font-size: 0.95rem;
+            color: #2d4e7c;
+            background: #eef2ff;
+            display: inline-block;
+            width: auto;
+            padding: 0.6rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 500;
+            transition: all 0.2s;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            border: 1px solid #ffffffaa;
+        }
+
+        /* 趣味小彩蛋区域 (额外点缀) */
+        .fun-fact {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #5f6c80;
+            background: #ffffffc9;
+            border-radius: 2rem;
+            padding: 0.6rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            border: 1px solid #eef2fa;
+        }
+
+        .fun-fact span {
+            font-size: 1rem;
+        }
+
+        /* 响应式适应 */
+        @media (max-width: 550px) {
+            .welcome-card {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .greeting-icon {
+                font-size: 3.2rem;
+            }
+            .message {
+                font-size: 1rem;
+                padding: 0.8rem 1rem;
+            }
+            .greet-btn {
+                padding: 0.7rem 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-card">
+        <!-- 欢迎图标动效 -->
+        <div class="greeting-icon">
+            ✨🌟✨
+        </div>
+        
+        <!-- 主标题 -->
+        <h1>欢迎到来</h1>
+        <div class="subtitle">
+            🌈 与你相遇，恰逢其时 🌈
+        </div>
+        
+        <!-- 温馨介绍段落 -->
+        <div class="message">
+            <span class="highlight">✨ 愿你拥有美好体验 ✨</span><br>
+            这里是一个精心准备的<span class="highlight"> 静态空间 </span>，满载温暖与诚意。<br>
+            愿每一次驻足，都感受到<span class="highlight"> 明亮与希望 💫</span>
+        </div>
+        
+        <!-- 互动按钮区域 -->
+        <div class="action-area">
+            <button class="greet-btn" id="welcomeBtn">
+                🌸 向我问好 🌸
+            </button>
+        </div>
+        <div id="feedbackMsg" class="feedback">
+            💖 点击按钮，收获祝福 💖
+        </div>
+        
+        <!-- 趣味小彩蛋/动态小语 -->
+        <div class="fun-fact">
+            <span>🎐</span>
+            <span id="dynamicGreeting">今日份晴好 · 万事皆宜</span>
+            <span>🎐</span>
+        </div>
+    </div>
+
+    <!-- 纯静态交互，展示更生动的欢迎氛围 -->
+    <script>
+        (function() {
+            // 获取元素
+            const btn = document.getElementById('welcomeBtn');
+            const feedbackDiv = document.getElementById('feedbackMsg');
+            const dynamicSpan = document.getElementById('dynamicGreeting');
+            
+            // 多种风格的欢迎语库 (活泼/温暖/诗意)
+            const welcomeMessages = [
+                "🌷 嗨！欢迎你，愿你今天拥有满满的元气与笑容~ 🌷",
+                "🍃 遇见即是上上签，希望你在这里感到舒心自在 🍃",
+                "🌟 星光不问赶路人，时光不负有心人。欢迎光临！🌟",
+                "🎈 生活明朗，万物可爱，很高兴见到你！🎈",
+                "🍀 祝你心情像彩虹，每一步都轻盈且灿烂 🍀",
+                "✨ 春风十里，不如你的莅临，欢迎！ ✨",
+                "🌸 愿你被世界温柔以待，所有美好如期而至 🌸",
+                "⭐ 保持热爱，奔赴山海，欢迎你的到来！⭐",
+                "🌼 放慢脚步，享受此刻安静而美好的相聚 🌼",
+                "💫 你一来，这里的空气都变得甜了，欢迎~ 💫"
+            ];
+            
+            // 副标题动态语句池 (趣味彩蛋内容，让页面更有活力)
+            const vibeMessages = [
+                "今日份晴好 · 万事皆宜",
+                "✨ 心怀宇宙浪漫 ✨",
+                "☕ 捧一杯温暖，读半日闲情",
+                "🌿 美好正在发生 🌿",
+                "💎 保持好奇心，世界很有趣",
+                "🎵 让灵魂轻盈起舞",
+                "🍰 甜蜜与温柔常伴",
+                "📖 故事刚刚开始",
+                "🌙 夜色温柔，白昼明亮",
+                "🌸 每一个当下都是礼物"
+            ];
+            
+            // 随机索引函数
+            function getRandomItem(arr) {
+                return arr[Math.floor(Math.random() * arr.length)];
+            }
+            
+            // 更新反馈信息并短暂添加动画效果
+            function setFeedbackWithAnimation(message) {
+                if (!feedbackDiv) return;
+                // 平滑改变文本和样式微动效
+                feedbackDiv.style.transition = "transform 0.15s ease, background 0.2s";
+                feedbackDiv.style.transform = "scale(1.02)";
+                feedbackDiv.textContent = message;
+                // 调整背景颜色以示反馈
+                feedbackDiv.style.background = "#e6edfc";
+                setTimeout(() => {
+                    if (feedbackDiv) {
+                        feedbackDiv.style.transform = "scale(1)";
+                        setTimeout(() => {
+                            if (feedbackDiv) feedbackDiv.style.background = "#eef2ff";
+                        }, 180);
+                    }
+                }, 150);
+            }
+            
+            // 更新底部小彩蛋语句 (优雅轮换)
+            function updateFunFactMessage() {
+                if (dynamicSpan) {
+                    const newVibe = getRandomItem(vibeMessages);
+                    dynamicSpan.textContent = newVibe;
+                    // 增加微淡入淡出效果
+                    dynamicSpan.style.transition = "opacity 0.2s";
+                    dynamicSpan.style.opacity = "0.7";
+                    setTimeout(() => {
+                        if (dynamicSpan) dynamicSpan.style.opacity = "1";
+                    }, 50);
+                }
+            }
+            
+            // 点击主按钮行为: 显示随机欢迎语 + 同时更新底部趣味寄语 (随机或保持友好关联)
+            function onGreetClick() {
+                // 随机挑选一句温暖的欢迎语
+                const randomWelcome = getRandomItem(welcomeMessages);
+                setFeedbackWithAnimation(randomWelcome);
+                // 让底部动态小语同时随机更新，制造惊喜感 (每次点击都会刷新彩蛋)
+                if (dynamicSpan) {
+                    const freshMessage = getRandomItem(vibeMessages);
+                    dynamicSpan.textContent = freshMessage;
+                    // 轻松淡入淡出效果
+                    dynamicSpan.style.opacity = "0.7";
+                    setTimeout(() => {
+                        if (dynamicSpan) dynamicSpan.style.opacity = "1";
+                    }, 100);
+                }
+                // 额外可选：控制台输出友好信息(非必要，但体现静态页面活力)
+                console.log("✨ 欢迎仪式启动，分享善意~ ✨");
+            }
+            
+            // 页面加载完成之后，额外设置初始状态: 随机显示一个活泼的趣味寄语，让欢迎语初始也有随机感
+            function initDynamicContent() {
+                if (dynamicSpan) {
+                    const initMsg = getRandomItem(vibeMessages);
+                    dynamicSpan.textContent = initMsg;
+                }
+                // 设定初始反馈提示为亲切文案 (非空)
+                if (feedbackDiv) {
+                    const initFeedbackTexts = [
+                        "🌸 点击上方按钮，查收专属祝福 🌸",
+                        "💖 轻点一下，惊喜祝福等着你 💖",
+                        "✨ 戳戳按钮，接收今日份好心情 ✨",
+                        "🌼 期待与你互动，传递温暖~ 🌼"
+                    ];
+                    const randomInit = getRandomItem(initFeedbackTexts);
+                    feedbackDiv.textContent = randomInit;
+                }
+            }
+            
+            // 绑定按钮事件
+            if (btn) {
+                btn.addEventListener('click', onGreetClick);
+            }
+            
+            // 可选: 增加进入页面后的小彩蛋 —— 用户首次加载后控制台输出友好名句(无侵入)
+            console.log("%c✨ 欢迎来到这个宁静美好的静态页面 ✨", "color: #2b4f8c; font-size: 14px; font-weight: bold;");
+            console.log("%c🌟 希望您能感受到简单又真诚的关怀 🌟", "color: #6c8fb0;");
+            
+            // 初始化动态内容
+            initDynamicContent();
+            
+            // 额外小特性: 当用户双击页面的主卡片区域时也可以展示一点可爱效果（不是必须，但增强趣味）
+            const card = document.querySelector('.welcome-card');
+            if (card) {
+                card.addEventListener('dblclick', function(e) {
+                    // 避免冒泡干扰按钮，只是轻轻摇一下显示小诗
+                    const doubleClickMessages = [
+                        "🎉 双重点击，快乐加倍！🎉",
+                        "🍃 愿你被这世界温柔以待 🍃",
+                        "💝 悄悄告诉你，今天也是美好的一天 💝",
+                        "🌺 愿你的生活如诗般温润 🌺"
+                    ];
+                    const randomDblMsg = getRandomItem(doubleClickMessages);
+                    setFeedbackWithAnimation(randomDblMsg);
+                    // 同时刷新底部趣味小语为特别版（增加乐趣）
+                    if (dynamicSpan) {
+                        const specialVibes = ["✨ 双倍幸运 ✨", "🍀 好运常伴 🍀", "🎈 快乐共振 🎈", "⭐ 心之所向 ⭐"];
+                        dynamicSpan.textContent = getRandomItem(specialVibes);
+                        dynamicSpan.style.opacity = "0.7";
+                        setTimeout(() => { if(dynamicSpan) dynamicSpan.style.opacity = "1"; }, 100);
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
